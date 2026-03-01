@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Go Backend Mastery — 30-Day Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --surface: #ffffff;
+    --surface2: #edeae2;
+    --ink: #1a1a1a;
+    --muted: #6b6660;
+    --border: #d4cfc6;
+    --go: #00acd7;
+    --go-dark: #0077a0;
+    --amber: #d97706;
+    --red: #c0392b;
+    --green: #16a34a;
+    --purple: #7c3aed;
+    --rust: #b45309;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Diagonal stripe header bg */
+  .hero-bg {
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+    padding: 60px 0 80px;
+  }
+
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.02) 20px,
+      rgba(255,255,255,0.02) 40px
+    );
+  }
+
+  /* Gopher/terminal ASCII decoration */
+  .hero-bg::after {
+    content: '{ }';
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(80px, 15vw, 200px);
+    font-weight: 700;
+    color: rgba(0,172,215,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--go);
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    margin-bottom: 28px;
+  }
+
+  .header-tag::before {
+    content: '▶';
+    font-size: 8px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 130px);
+    line-height: 0.88;
+    letter-spacing: 0.01em;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  h1 .go-color {
+    color: var(--go);
+  }
+
+  .subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    color: rgba(255,255,255,0.45);
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-top: 20px;
+  }
+
+  .subtitle span { color: var(--go); }
+
+  /* META BAR */
+  .meta-bar {
+    display: flex;
+    gap: 0;
+    margin-top: 48px;
+    border: 1px solid rgba(255,255,255,0.1);
+    width: fit-content;
+  }
+
+  .meta-cell {
+    padding: 14px 28px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    min-width: 120px;
+  }
+
+  .meta-cell:last-child { border-right: none; }
+
+  .meta-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .meta-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--go);
+    line-height: 1;
+    letter-spacing: 0.03em;
+  }
+
+  /* BODY CONTENT */
+  .body-content {
+    padding: 64px 0 80px;
+  }
+
+  /* PARETO BOX */
+  .pareto-box {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border: 2px solid var(--ink);
+    margin-bottom: 64px;
+    background: var(--surface);
+  }
+
+  .pareto-left {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    gap: 6px;
+  }
+
+  .pareto-ratio {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--go);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .pareto-label-left {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .pareto-right {
+    padding: 24px 28px;
+  }
+
+  .pareto-right h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    margin-bottom: 10px;
+  }
+
+  .pareto-right p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* STACK ROW */
+  .stack-section {
+    margin-bottom: 56px;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .stack-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tech-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: default;
+    transition: border-color 0.15s;
+  }
+
+  .tech-chip:hover { border-color: var(--go); }
+
+  .chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* WEEK */
+  .week { margin-bottom: 60px; }
+
+  .week-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .week-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(255,255,255,0.15);
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .week-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: #fff;
+    letter-spacing: 0.06em;
+  }
+
+  .week-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .week-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid;
+  }
+
+  .badge-go { border-color: var(--go); color: var(--go); }
+  .badge-data { border-color: var(--amber); color: var(--amber); }
+  .badge-infra { border-color: var(--red); color: var(--red); }
+  .badge-prod { border-color: var(--green); color: var(--green); }
+
+  /* DAYS GRID */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .day-card {
+    background: var(--surface);
+    padding: 22px 22px 18px;
+    transition: background 0.15s;
+    position: relative;
+  }
+
+  .day-card:hover { background: #faf8f4; }
+
+  .day-card.project {
+    background: #fef9f0;
+    border-left: 3px solid var(--amber);
+  }
+
+  .day-card.project:hover { background: #fef4e6; }
+
+  .day-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .day-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--border);
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  .day-card.project .day-num { color: #f5d5a0; }
+
+  .tbadge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 0;
+  }
+
+  .t-go { background: rgba(0,172,215,0.12); color: var(--go-dark); }
+  .t-pg { background: rgba(51,103,145,0.12); color: #2d6a9f; }
+  .t-redis { background: rgba(220,50,50,0.1); color: #c0392b; }
+  .t-mongo { background: rgba(0,128,75,0.1); color: #006b3c; }
+  .t-jwt { background: rgba(217,119,6,0.12); color: var(--rust); }
+  .t-test { background: rgba(124,58,237,0.1); color: var(--purple); }
+  .t-obs { background: rgba(22,163,74,0.1); color: var(--green); }
+  .t-cloud { background: rgba(15,23,42,0.08); color: #334155; }
+  .t-build { background: rgba(217,119,6,0.18); color: var(--rust); }
+  .t-mixed { background: rgba(0,0,0,0.05); color: var(--muted); }
+
+  .day-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .tasks li {
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  .tasks li::before {
+    content: '//';
+    position: absolute;
+    left: 0;
+    color: var(--go);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    top: 2px;
+  }
+
+  .tasks li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* TIME BAR */
+  .time-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .time-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .time-dots {
+    display: flex;
+    gap: 3px;
+  }
+
+  .tdot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .tdot.on { background: var(--go); }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ink);
+    padding: 40px 0;
+    margin-top: 20px;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .footer-motto {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: rgba(255,255,255,0.15);
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-motto span { color: var(--go); }
+
+  .footer-tip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.8;
+  }
+
+  .footer-tip strong { color: var(--go); }
+
+  /* ANIMATIONS */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .week {
+    animation: slideUp 0.4s ease both;
+  }
+  .week:nth-child(1) { animation-delay: 0.05s; }
+  .week:nth-child(2) { animation-delay: 0.12s; }
+  .week:nth-child(3) { animation-delay: 0.19s; }
+  .week:nth-child(4) { animation-delay: 0.26s; }
+
+  @media (max-width: 640px) {
+    .pareto-box { grid-template-columns: 1fr; }
+    .meta-bar { flex-wrap: wrap; }
+    .meta-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .days-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .week-header { grid-template-columns: auto 1fr; }
+    .week-badge { display: none; }
+    h1 { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero-bg">
+  <div class="container">
+    <header>
+      <div class="header-tag">Pareto Low Road · Backend + Cloud · Go Stack</div>
+      <h1>
+        GO<br>
+        <span class="go-color">BACKEND</span><br>
+        MASTERY
+      </h1>
+      <p class="subtitle">
+        <span>30 days · 5hrs/day · 150hrs total</span><br>
+        Learn the 20% of Go backend that covers 80% of production systems.
+        Build real APIs, real databases, real deployments. No fluff.
+      </p>
+      <div class="meta-bar">
+        <div class="meta-cell">
+          <span class="meta-label">Duration</span>
+          <span class="meta-val">30d</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Daily</span>
+          <span class="meta-val">5hr</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Total</span>
+          <span class="meta-val">150h</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Projects</span>
+          <span class="meta-val">4+</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Tech</span>
+          <span class="meta-val">13</span>
+        </div>
+      </div>
+    </header>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="body-content">
+  <div class="container">
+
+    <!-- PARETO BOX -->
+    <div class="pareto-box">
+      <div class="pareto-left">
+        <div class="pareto-ratio">80/20</div>
+        <div class="pareto-label-left">Pareto<br>Strategy</div>
+      </div>
+      <div class="pareto-right">
+        <h3>The Low Road Principle</h3>
+        <p>
+          Go is famously simple — the language itself takes 1 week to learn. The real leverage is in the ecosystem:
+          how you talk to Postgres, how you cache in Redis, how you authenticate users, how you trace errors in production.
+          This roadmap skips the academic detours and teaches you the production patterns engineers use every day.
+          By Day 30, you'll have a deployed, monitored, tested API that you built yourself.
+        </p>
+      </div>
+    </div>
+
+    <!-- STACK -->
+    <div class="stack-section">
+      <div class="section-label">Full Stack</div>
+      <div class="stack-grid">
+        <div class="tech-chip"><span class="chip-dot" style="background:#00acd7"></span>Go 1.22+</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#00acd7"></span>Gin</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#00acd7"></span>Fiber</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#336791"></span>PostgreSQL</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#336791"></span>pgx/v5</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#336791"></span>sqlc</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#336791"></span>Goose</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#dc2626"></span>Redis</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#00a86b"></span>MongoDB</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#d97706"></span>JWT</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#7c3aed"></span>Testing</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#16a34a"></span>Prometheus + Grafana</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#16a34a"></span>Loki + Zap</div>
+        <div class="tech-chip"><span class="chip-dot" style="background:#334155"></span>Docker + Cloud</div>
+      </div>
+    </div>
+
+    <!-- ===== WEEK 1 ===== -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">W1</div>
+        <div>
+          <div class="week-title">Go Language + First HTTP Server</div>
+          <div class="week-sub">Days 1–7 · Go Fundamentals + Gin/Fiber</div>
+        </div>
+        <div class="week-badge badge-go">Foundation</div>
+      </div>
+      <div class="days-grid">
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">01</span>
+            <span class="tbadge t-go">Go</span>
+          </div>
+          <div class="day-title">Go Mental Model</div>
+          <ul class="tasks">
+            <li><strong>Types, structs, interfaces</strong> — Go's type system in 2hrs</li>
+            <li><strong>Goroutines + channels</strong> — concurrency basics</li>
+            <li><strong>Error handling</strong> — if err != nil pattern, errors.Is/As</li>
+            <li><strong>defer, panic, recover</strong> — lifecycle control</li>
+            <li>Write: CLI that calls a public API and prints results</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">02</span>
+            <span class="tbadge t-go">Go</span>
+          </div>
+          <div class="day-title">Go Packages & Modules</div>
+          <ul class="tasks">
+            <li><strong>go mod init, go mod tidy</strong> — dependency management</li>
+            <li><strong>Package structure</strong> — cmd/, internal/, pkg/ layout</li>
+            <li><strong>Generics basics</strong> — Go 1.18+ patterns you'll see in libs</li>
+            <li><strong>Context</strong> — cancellation, timeouts, value passing</li>
+            <li>Build: reusable HTTP client package with timeouts</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">03</span>
+            <span class="tbadge t-go">Gin</span>
+          </div>
+          <div class="day-title">Gin Framework Core</div>
+          <ul class="tasks">
+            <li><strong>Router setup</strong> — gin.New() vs gin.Default()</li>
+            <li><strong>Route groups</strong> — /api/v1/ prefix pattern</li>
+            <li><strong>Binding + validation</strong> — ShouldBindJSON, binding tags</li>
+            <li><strong>Middleware</strong> — Logger, Recovery, CORS, custom</li>
+            <li>Build: REST API with CRUD endpoints + proper error responses</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">04</span>
+            <span class="tbadge t-go">Fiber</span>
+          </div>
+          <div class="day-title">Fiber Framework</div>
+          <ul class="tasks">
+            <li><strong>Fiber vs Gin</strong> — when to choose each (Fiber: high-perf, Gin: ecosystem)</li>
+            <li><strong>fiber.App config</strong> — prefork, body limits, timeouts</li>
+            <li><strong>c.Locals()</strong> — passing data through middleware chain</li>
+            <li><strong>Fiber middleware</strong> — limiter, compress, cache built-ins</li>
+            <li>Port your Day 3 API to Fiber — feel the difference</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">05</span>
+            <span class="tbadge t-pg">PostgreSQL</span>
+          </div>
+          <div class="day-title">PostgreSQL + pgx/v5</div>
+          <ul class="tasks">
+            <li><strong>pgx/v5 connection pool</strong> — pgxpool.New(), pool config</li>
+            <li><strong>Query patterns</strong> — QueryRow, Query, Exec</li>
+            <li><strong>Scanning rows</strong> — pgx.CollectRows, RowToStructByName</li>
+            <li><strong>Transactions</strong> — Begin, Commit, Rollback with defer</li>
+            <li>Build: User repository — Create, FindByID, Update, Delete</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">06</span>
+            <span class="tbadge t-pg">Goose + sqlc</span>
+          </div>
+          <div class="day-title">Migrations & Type-Safe SQL</div>
+          <ul class="tasks">
+            <li><strong>Goose</strong> — goose up/down/status, versioned migrations</li>
+            <li><strong>sqlc</strong> — write SQL, generate Go — sqlc.yaml config</li>
+            <li><strong>sqlc annotations</strong> — :one, :many, :exec, :execresult</li>
+            <li>Replace raw pgx queries from Day 5 with sqlc-generated code</li>
+            <li>Pattern: migrations in sql/migrations/, queries in sql/queries/</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card project">
+          <div class="day-top">
+            <span class="day-num">07</span>
+            <span class="tbadge t-build">Project 1</span>
+          </div>
+          <div class="day-title">Project — User API</div>
+          <ul class="tasks">
+            <li>Gin or Fiber + PostgreSQL + pgx/v5 + sqlc + Goose</li>
+            <li>Full CRUD: users table with email, name, created_at</li>
+            <li>Input validation, proper HTTP status codes, error structs</li>
+            <li>Docker Compose: app + postgres containers</li>
+            <li><strong>Goal:</strong> a deployable, real API you can add to your portfolio</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== WEEK 2 ===== -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">W2</div>
+        <div>
+          <div class="week-title">Auth, Redis & MongoDB</div>
+          <div class="week-sub">Days 8–14 · Data Stores + Security</div>
+        </div>
+        <div class="week-badge badge-data">Data Layer</div>
+      </div>
+      <div class="days-grid">
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">08</span>
+            <span class="tbadge t-jwt">JWT Auth</span>
+          </div>
+          <div class="day-title">Authentication with JWT</div>
+          <ul class="tasks">
+            <li><strong>golang-jwt/jwt</strong> — sign, parse, validate tokens</li>
+            <li><strong>Access + Refresh token</strong> pattern — short/long lived</li>
+            <li><strong>Auth middleware</strong> — extract + validate Bearer token</li>
+            <li><strong>Password hashing</strong> — bcrypt, never store plain text</li>
+            <li>Build: /register, /login, /refresh, /logout endpoints</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">09</span>
+            <span class="tbadge t-jwt">Auth Patterns</span>
+          </div>
+          <div class="day-title">Advanced Auth</div>
+          <ul class="tasks">
+            <li><strong>Token blacklisting</strong> — store revoked JWTs in Redis</li>
+            <li><strong>Role-based access control</strong> — user/admin middleware</li>
+            <li><strong>Refresh token rotation</strong> — security best practice</li>
+            <li><strong>Rate limiting per user</strong> — prevent brute force</li>
+            <li>Protect your Week 1 API routes with full auth flow</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">10</span>
+            <span class="tbadge t-redis">Redis</span>
+          </div>
+          <div class="day-title">Redis Fundamentals</div>
+          <ul class="tasks">
+            <li><strong>go-redis/v9</strong> — client setup, connection pool</li>
+            <li><strong>Key patterns</strong>: GET/SET/DEL/EXISTS/EXPIRE</li>
+            <li><strong>Data structures</strong>: Hash (sessions), List (queues), Set, ZSet</li>
+            <li><strong>Pipeline + TxPipeline</strong> — batch commands</li>
+            <li>Implement: session store, token blacklist from Day 9</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">11</span>
+            <span class="tbadge t-redis">Redis Caching</span>
+          </div>
+          <div class="day-title">Caching Patterns</div>
+          <ul class="tasks">
+            <li><strong>Cache-aside pattern</strong> — check Redis, fallback to Postgres</li>
+            <li><strong>Cache invalidation</strong> — delete on write, versioned keys</li>
+            <li><strong>Pub/Sub</strong> — real-time events between services</li>
+            <li><strong>Distributed locks</strong> — SETNX + EXPIRE for race conditions</li>
+            <li>Add response caching to your GET endpoints</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">12</span>
+            <span class="tbadge t-mongo">MongoDB</span>
+          </div>
+          <div class="day-title">MongoDB with Go Driver</div>
+          <ul class="tasks">
+            <li><strong>mongo-driver/v2</strong> — client, database, collection</li>
+            <li><strong>BSON</strong> — bson.D, bson.M, struct tags</li>
+            <li><strong>CRUD</strong>: InsertOne, FindOne, UpdateOne, DeleteOne</li>
+            <li><strong>Aggregation pipeline</strong> — $match, $group, $lookup basics</li>
+            <li>Build: product catalog service (schema-flexible = Mongo win)</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">13</span>
+            <span class="tbadge t-mongo">Mongo Patterns</span>
+          </div>
+          <div class="day-title">MongoDB Advanced</div>
+          <ul class="tasks">
+            <li><strong>Indexes</strong> — ensureIndex on query fields, compound indexes</li>
+            <li><strong>Transactions</strong> — multi-document ACID with sessions</li>
+            <li><strong>Change streams</strong> — react to DB events in real-time</li>
+            <li><strong>When Mongo vs Postgres</strong> — know the tradeoffs cold</li>
+            <li>Add full-text search to your product catalog</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card project">
+          <div class="day-top">
+            <span class="day-num">14</span>
+            <span class="tbadge t-build">Project 2</span>
+          </div>
+          <div class="day-title">Project — Auth API</div>
+          <ul class="tasks">
+            <li>Full auth system: JWT + Redis token store + RBAC</li>
+            <li>Postgres users + Mongo product catalog + Redis cache</li>
+            <li>Protected routes, admin-only endpoints</li>
+            <li>Docker Compose: app + postgres + redis + mongo</li>
+            <li><strong>Goal:</strong> production-grade multi-database API</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== WEEK 3 ===== -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">W3</div>
+        <div>
+          <div class="week-title">Testing + Observability</div>
+          <div class="week-sub">Days 15–21 · Quality, Monitoring & Logging</div>
+        </div>
+        <div class="week-badge badge-infra">Observability</div>
+      </div>
+      <div class="days-grid">
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">15</span>
+            <span class="tbadge t-test">Testing</span>
+          </div>
+          <div class="day-title">Go Testing Fundamentals</div>
+          <ul class="tasks">
+            <li><strong>testing package</strong> — t.Run, t.Parallel, t.Helper</li>
+            <li><strong>Table-driven tests</strong> — Go's idiomatic test pattern</li>
+            <li><strong>httptest</strong> — test handlers without a real server</li>
+            <li><strong>testify</strong> — assert, require, suite packages</li>
+            <li>Write tests for all your Week 1 handlers</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">16</span>
+            <span class="tbadge t-test">Testing</span>
+          </div>
+          <div class="day-title">Integration & Mocking</div>
+          <ul class="tasks">
+            <li><strong>testcontainers-go</strong> — real Postgres/Redis in tests</li>
+            <li><strong>gomock or mockery</strong> — interface mocking</li>
+            <li><strong>sqlmock</strong> — mock database queries</li>
+            <li><strong>go test -race</strong> — detect data races in goroutines</li>
+            <li>Integration test: full request lifecycle with real DB</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">17</span>
+            <span class="tbadge t-test">Testing</span>
+          </div>
+          <div class="day-title">Benchmarks & Coverage</div>
+          <ul class="tasks">
+            <li><strong>Benchmark functions</strong> — BenchmarkXxx, b.ResetTimer</li>
+            <li><strong>go test -bench -benchmem</strong> — profile allocations</li>
+            <li><strong>pprof</strong> — CPU and memory profiling</li>
+            <li><strong>go test -coverprofile</strong> — coverage reports, aim 75%+</li>
+            <li>Find and fix your slowest DB query with benchmarks</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">18</span>
+            <span class="tbadge t-obs">Logging</span>
+          </div>
+          <div class="day-title">Structured Logging with Zap</div>
+          <ul class="tasks">
+            <li><strong>uber-go/zap</strong> — zap.NewProduction(), SugaredLogger</li>
+            <li><strong>Structured fields</strong> — zap.String, zap.Int, zap.Error</li>
+            <li><strong>Log levels</strong> — Debug/Info/Warn/Error — know when to use each</li>
+            <li><strong>Request logging middleware</strong> — trace ID per request</li>
+            <li><strong>Loki integration</strong> — ship logs to Grafana Loki</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">19</span>
+            <span class="tbadge t-obs">Metrics</span>
+          </div>
+          <div class="day-title">Prometheus + Grafana</div>
+          <ul class="tasks">
+            <li><strong>prometheus/client_golang</strong> — Counter, Gauge, Histogram</li>
+            <li><strong>/metrics endpoint</strong> — expose to Prometheus scraper</li>
+            <li>Track: HTTP request count, latency histogram, DB query time</li>
+            <li><strong>Grafana dashboards</strong> — import Go service template</li>
+            <li>Alert rule: p99 latency > 500ms fires alarm</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">20</span>
+            <span class="tbadge t-obs">Tracing</span>
+          </div>
+          <div class="day-title">Distributed Tracing</div>
+          <ul class="tasks">
+            <li><strong>OpenTelemetry</strong> — the standard, otel-go SDK</li>
+            <li><strong>Spans + trace context</strong> — propagate across services</li>
+            <li><strong>Jaeger or Tempo</strong> — visualize traces</li>
+            <li><strong>Auto-instrumentation</strong> — Gin/Fiber middleware wrappers</li>
+            <li>Trace a full request: HTTP → handler → DB → cache</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card project">
+          <div class="day-top">
+            <span class="day-num">21</span>
+            <span class="tbadge t-build">Project 3</span>
+          </div>
+          <div class="day-title">Observed & Tested API</div>
+          <ul class="tasks">
+            <li>Add full test suite to Project 2: unit + integration</li>
+            <li>Zap structured logging with request trace IDs</li>
+            <li>Prometheus /metrics + Grafana dashboard in Docker</li>
+            <li>OpenTelemetry traces to Jaeger</li>
+            <li><strong>Goal:</strong> production-observable service you can demo</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== WEEK 4 ===== -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">W4</div>
+        <div>
+          <div class="week-title">Cloud, Deploy & Capstone</div>
+          <div class="week-sub">Days 22–30 · Production Readiness</div>
+        </div>
+        <div class="week-badge badge-prod">Ship It</div>
+      </div>
+      <div class="days-grid">
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">22</span>
+            <span class="tbadge t-cloud">Docker</span>
+          </div>
+          <div class="day-title">Docker & Containerization</div>
+          <ul class="tasks">
+            <li><strong>Multi-stage Dockerfile</strong> — build stage + minimal runtime image</li>
+            <li><strong>Docker Compose v2</strong> — services, volumes, networks, healthchecks</li>
+            <li><strong>Non-root user</strong> — security best practice in containers</li>
+            <li><strong>.dockerignore</strong> — keep images lean</li>
+            <li>Containerize your full Project 2 stack</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">23</span>
+            <span class="tbadge t-cloud">CI/CD</span>
+          </div>
+          <div class="day-title">GitHub Actions Pipeline</div>
+          <ul class="tasks">
+            <li>Run tests on every push: <strong>go test ./...</strong></li>
+            <li>Lint with <strong>golangci-lint</strong> — catch bugs before merge</li>
+            <li>Build + push Docker image to GitHub Container Registry</li>
+            <li><strong>Secrets management</strong> — env vars, never in code</li>
+            <li>Deploy on merge to main — zero-downtime pattern</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">24</span>
+            <span class="tbadge t-cloud">Cloud Deploy</span>
+          </div>
+          <div class="day-title">Cloud Deployment</div>
+          <ul class="tasks">
+            <li><strong>Choose one:</strong> Railway, Fly.io, Render (easiest) OR GCP Cloud Run</li>
+            <li>Managed PostgreSQL: Neon, Supabase, or Cloud SQL</li>
+            <li>Managed Redis: Upstash (free tier) or ElastiCache</li>
+            <li><strong>Environment config</strong> — viper or env package, 12-factor</li>
+            <li>First live deployment with real domain</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">25</span>
+            <span class="tbadge t-cloud">Kubernetes</span>
+          </div>
+          <div class="day-title">K8s Basics (Pareto 20%)</div>
+          <ul class="tasks">
+            <li><strong>Pod, Deployment, Service, Ingress</strong> — the 4 you need</li>
+            <li><strong>ConfigMap + Secret</strong> — env config the K8s way</li>
+            <li><strong>Liveness + readiness probes</strong> — tell K8s your app is ready</li>
+            <li><strong>Horizontal Pod Autoscaler</strong> — scale on CPU/RPS</li>
+            <li>Deploy to local k3d or minikube cluster</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">26</span>
+            <span class="tbadge t-mixed">Architecture</span>
+          </div>
+          <div class="day-title">Production Patterns</div>
+          <ul class="tasks">
+            <li><strong>Graceful shutdown</strong> — handle SIGTERM, drain connections</li>
+            <li><strong>Health check endpoints</strong> — /health, /ready with DB ping</li>
+            <li><strong>Circuit breaker</strong> — sony/gobreaker for upstream calls</li>
+            <li><strong>Retry with backoff</strong> — exponential backoff pattern</li>
+            <li><strong>Background workers</strong> — goroutine pool with errgroup</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-num">27–29</span>
+            <span class="tbadge t-build">Capstone</span>
+          </div>
+          <div class="day-title">Final Project — Full System</div>
+          <ul class="tasks">
+            <li>Build: e-commerce API, task manager, or social feed — your choice</li>
+            <li>Gin or Fiber + Postgres (sqlc+goose) + Redis + Mongo + JWT</li>
+            <li>Full test suite: unit + integration + benchmarks</li>
+            <li>Prometheus metrics + Zap logging + OTel traces</li>
+            <li>Dockerized, CI/CD pipeline, deployed to cloud</li>
+            <li><strong>Goal:</strong> a system you'd be proud to show in an interview</li>
+          </ul>
+          <div class="time-bar"><span class="time-label">15 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+        <div class="day-card project">
+          <div class="day-top">
+            <span class="day-num">30</span>
+            <span class="tbadge t-build">Ship It</span>
+          </div>
+          <div class="day-title">Launch + Document</div>
+          <ul class="tasks">
+            <li>Write a proper README: architecture diagram, setup, API docs</li>
+            <li>Generate API docs with <strong>swaggo/swag</strong></li>
+            <li>Load test with <strong>k6</strong> — find your bottlenecks</li>
+            <li>Post on LinkedIn, GitHub, communities</li>
+            <li><strong>You are now a Go backend engineer.</strong></li>
+          </ul>
+          <div class="time-bar"><span class="time-label">5 hrs</span><div class="time-dots"><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div><div class="tdot on"></div></div></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-motto">
+        WRITE<br>
+        <span>GO.</span><br>
+        SHIP IT.
+      </div>
+      <div class="footer-tip">
+        <strong>// Pareto reminder</strong><br>
+        Go's simplicity is its superpower — the language fits in your head.<br>
+        The 20% that matters: goroutines, interfaces, error handling, context.<br>
+        Get those cold. Everything else is library docs you can look up.<br><br>
+        Build ugly. Refactor. Deploy. That's the loop.
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
